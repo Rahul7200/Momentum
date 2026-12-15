@@ -36,6 +36,11 @@ app.add_middleware(
 app.include_router(api_router)
 
 
+@app.get("/")
+def root():
+    return {"app": settings.app_name, "status": "running", "docs": "/docs"}
+
+
 @app.get("/health")
 def health_check():
     return {"status": "healthy", "app": settings.app_name}
