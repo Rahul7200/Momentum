@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --bg-paper: #FAF8F5;
+  --bg-ruled-line: #E6E2D8;
+  --bg-card: #FFFFFF;
+  --bg-muted: #F3EFE6;
+  --ink: #18181B;
+  --ink-muted: #52525B;
+  --shadow-ink: #18181B;
+
+  --sticker-yellow: #FDE047;
+  --sticker-mint: #34D399;
+  --sticker-sky: #7DD3FC;
+  --sticker-pink: #F472B6;
+  --sticker-lavender: #DDD6FE;
+  --sticker-coral: #FB7185;
+  --sticker-manila: #F5E6C4;
+}
+
+[data-theme="dark"] {
+  --bg-paper: #18181B;
+  --bg-ruled-line: #27272A;
+  --bg-card: #222226;
+  --bg-muted: #2C2C32;
+  --ink: #FAF8F5;
+  --ink-muted: #A1A1AA;
+  --shadow-ink: #09090B;
+
+  --sticker-yellow: #FACC15;
+  --sticker-mint: #34D399;
+  --sticker-sky: #38BDF8;
+  --sticker-pink: #F472B6;
+  --sticker-lavender: #C4B5FD;
+  --sticker-coral: #FB7185;
+  --sticker-manila: #3F3A2F;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--bg-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    var(--bg-ruled-line) 27px,
+    var(--bg-ruled-line) 28px
+  );
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+.font-hand {
+  font-family: "Caveat", cursive;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Tactile Neo-Brutalist Sticker Card */
+.sticker-card {
+  background-color: var(--bg-card);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0px var(--shadow-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+}
+
+.sticker-card-interactive:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px var(--shadow-ink);
+}
+
+.sticker-card-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--shadow-ink);
+}
+
+/* Tactile Neo-Brutalist Button */
+.sticker-btn {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0px var(--shadow-ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.sticker-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--shadow-ink);
+}
+
+.sticker-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--shadow-ink);
+}
+
+/* Translucent Pinned Washi Tape */
+.washi-tape {
+  position: relative;
+  display: inline-block;
+  height: 22px;
+  min-width: 84px;
+  padding: 0 12px;
+  opacity: 0.85;
+  border-left: 2px dashed rgba(24, 24, 27, 0.25);
+  border-right: 2px dashed rgba(24, 24, 27, 0.25);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(2px);
+  transform: rotate(-1.5deg);
+}
+
+/* Angled Manila Folder Tab */
+.folder-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px 8px 16px;
+  background-color: var(--bg-muted);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-bottom: none;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 14px;
+  clip-path: polygon(0 100%, 0 14%, 8% 0, 88% 0, 100% 100%);
+  box-shadow: 2px -1px 0px var(--shadow-ink);
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.folder-tab-active {
+  background-color: var(--sticker-yellow);
+  color: #18181B;
+  transform: translateY(-2px);
+  font-weight: 700;
+}
+
+/* Custom scrollbar for notebook aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink-muted);
+  border-radius: 9999px;
+}
+
+@keyframes ticker-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker-marquee {
+  display: flex;
+  width: max-content;
+  animation: ticker-marquee 26s linear infinite;
+}
+
+.animate-ticker-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-mascot-float {
+  animation: mascot-float 3.6s ease-in-out infinite;
+}
+
+/* Tactile SVG Paper-Grain Texture Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] body::before {
+  opacity: 0.06;
+}
+
